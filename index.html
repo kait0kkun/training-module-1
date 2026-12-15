@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Essentials: Yourself, The Leader — Trinovation Learning</title>
+<meta name="description" content="A self-paced Trinovation course based on CISA Cyber Essentials Toolkit 1, Yourself, The Leader. Five lessons with knowledge checks, a final assessment and a downloadable certificate of completion.">
+<link rel="icon" href="public/favicon.ico">
+<link rel="apple-touch-icon" href="public/apple-touch-icon-180x180.png">
+<meta name="theme-color" content="#121e3a">
+<script src="public/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Trinovation brand colours are sampled from public/trino-icon.png: blue #2b69b6, light blue #3e78c3, navy #121e3a */
+:root{--bg:#f5f7fb;--card:#ffffff;--ink:#121e3a;--mute:#566079;--soft:#eaf0f9;--line:#d6deec;--brand:#2b69b6;--brand2:#3e78c3;--navy:#121e3a;--on-brand:#ffffff;--ok:#1d6b3a;--bad:#a3271b;--shadow:0 1px 2px rgba(18,30,58,.06),0 8px 24px rgba(18,30,58,.07)}
+:root[data-theme=dark]{--bg:#0d1526;--card:#152038;--ink:#eef2fa;--mute:#a4afc6;--soft:#1c2a47;--line:#2b3b5c;--brand:#5b97e6;--brand2:#7aaef0;--navy:#0a1120;--ok:#7fd49b;--bad:#ff8f80;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.15;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:18px;line-height:1.35}
+p{margin:0 0 14px}
+a{color:var(--brand);text-underline-offset:3px}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top bar */
+.bar-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand img{width:34px;height:34px;display:block;background:#fff;border-radius:50%;padding:2px}
+.brand small{font-weight:500;opacity:.75;margin-left:4px}
+.tmeter{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.tbar{width:clamp(80px,18vw,180px);height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.tbar i,.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand2),#8bb8f2);border-radius:99px;transition:width .5s}
+
+/* hero (course introduction) */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center;background:linear-gradient(135deg,var(--navy),#1b3a6e 70%,var(--brand));color:#fff;border-radius:20px;padding:clamp(24px,4vw,48px);margin-bottom:28px}
+.hero .kick{color:#b9cdee}
+.hero p{color:#e3ebf8;max-width:58ch}
+.hero .pill{background:rgba(255,255,255,.12);color:#fff}
+.hero svg{width:100%;max-width:340px;justify-self:center;aspect-ratio:1}
+.kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.pill{font-size:13.5px;padding:5px 12px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.pbar{height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;max-width:360px}
+.hprog{display:flex;align-items:center;gap:12px;font-size:14px;margin:0 0 20px;color:#e3ebf8}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,3.5vw,48px);padding:clamp(20px,3vw,40px) max(4vw,16px) 64px;max-width:1360px;margin:0 auto}
+.rail{position:sticky;top:72px;align-self:start;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.rail h4{margin:0 4px 8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rprog{margin:0 4px 12px}.rprog .pbar{background:var(--soft);max-width:none;height:8px}.rprog span{font-size:13.5px;color:var(--mute)}
+.tab{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);text-align:left}
+.tab:hover:not(:disabled){background:var(--soft)}
+.tab[aria-current=step]{background:var(--soft);border-color:var(--brand);font-weight:600}
+.tab:disabled{color:var(--mute);cursor:not-allowed;opacity:.8}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:700}
+.tab[aria-current=step] .dot{border-color:var(--brand);color:var(--brand)}
+.tab.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab .lab{font-size:15px;line-height:1.25}
+.tab .lock{margin-left:auto;font-size:13px;opacity:.7}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;padding-top:14px}
+  .rail{position:sticky;top:54px;z-index:10;flex-direction:row;overflow-x:auto;padding:8px;border-radius:12px;scroll-snap-type:x mandatory}
+  .rail h4,.rprog{display:none}
+  .tab{flex:none;scroll-snap-align:start}.tab .lab{white-space:nowrap}
+  .hero{grid-template-columns:1fr}.hero svg{max-width:240px;order:-1}
+}
+
+/* content */
+.panel{max-width:820px;min-height:60vh}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.5vw,40px);box-shadow:var(--shadow)}
+.lead{font-size:19px;color:var(--ink);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0 26px}
+.card{background:var(--soft);border-radius:14px;padding:16px 18px;border:1px solid transparent}
+.card b{display:block;margin-bottom:4px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.card.hot{background:var(--brand);color:#fff}.card.hot p{color:#e6eefb}
+.card.gain{border-color:var(--line);background:var(--card)}
+ul.ticks{list-style:none;padding:0;margin:10px 0 24px}
+ul.ticks li{position:relative;padding:9px 0 9px 34px;border-bottom:1px solid var(--line)}
+ul.ticks li:last-child{border-bottom:0}
+ul.ticks li::before{content:"";position:absolute;left:5px;top:16px;width:14px;height:8px;border-left:3px solid var(--brand);border-bottom:3px solid var(--brand);transform:rotate(-45deg)}
+.qs{list-style:none;padding:0;margin:10px 0 24px}
+.qs li{padding:11px 16px;margin-bottom:8px;border-left:4px solid var(--brand);background:var(--soft);border-radius:0 10px 10px 0}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 28px}
+.res a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;text-decoration:none;background:var(--card)}
+.res a:hover{border-color:var(--brand)}
+.check{border:2px solid var(--brand);border-radius:16px;padding:22px;margin:28px 0;background:var(--card)}
+.check .tag{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{min-height:48px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--brand);background:var(--soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.opt.wrong{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card));opacity:.85}
+.opt.picked{border:2px solid var(--brand);background:var(--soft)}
+.fb{margin:8px 0 0;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.fb.ok{border-left:4px solid var(--ok)}.fb.no{border-left:4px solid var(--bad)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px}
+.btn{min-height:48px;padding:12px 24px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover:not(:disabled){background:var(--brand2);border-color:var(--brand2)}
+.btn.ghost{background:none;color:var(--brand)}
+.btn.ghost:hover:not(:disabled){background:var(--soft);color:var(--brand)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:14px;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 22px}
+.stat{flex:1 1 140px;background:var(--soft);border-radius:12px;padding:12px 16px}.stat b{display:block;font-size:22px}.stat span{font-size:13.5px;color:var(--mute)}
+.status{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft)}
+.status.pass{background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok)}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 16px}
+.score b{font-size:clamp(44px,7vw,64px);font-weight:700;line-height:1;color:var(--brand)}
+.field{display:grid;gap:6px;margin:0 0 14px}
+.field label{font-size:15px;font-weight:600}
+.field input{font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.certbox{margin:20px 0;border-radius:6px;overflow:hidden;box-shadow:0 12px 36px rgba(18,30,58,.22);background:#fff}
+.certbox svg{display:block;width:100%;height:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.foot{padding:28px max(4vw,16px);background:var(--navy);color:#c9d5ec;font-size:14px}
+.foot p{max-width:100ch;margin:0 0 6px}.foot a{color:#fff}
+
+/* printing: only the certificate, landscape */
+@page{size:letter landscape;margin:0}
+@media print{
+  body{background:#fff}
+  .bar-top,.wrap>.rail,.foot,.panel>*:not(.sheet),.sheet>*:not(.certbox){display:none!important}
+  .wrap{display:block;padding:0}.panel{max-width:none;min-height:0}
+  .sheet{border:0;box-shadow:none;padding:0;background:none}
+  .certbox{margin:0;box-shadow:none;border-radius:0;width:100vw;height:100vh;display:flex;align-items:center}
+  .certbox svg{width:100%;height:100%}
+}
+</style>
+</head>
+<body>
+<header class="bar-top">
+  <div class="brand"><img src="public/trino-icon.png" alt="" width="34" height="34"><span>Trinovation<small>Learning</small></span></div>
+  <div class="tmeter"><div class="tbar"><i id="tbar"></i></div><span id="ttxt">0%</span></div>
+</header>
+
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Course lessons"></nav>
+  <main class="panel" id="panel" aria-live="polite"></main>
+</div>
+
+<footer class="foot">
+  <p>Content adapted from CISA's publicly released <a href="https://cisa.gov/publication/cyber-essentials-toolkits">Cyber Essentials Toolkit 1: Yourself, The Leader</a> (May 29, 2020). More at <a href="https://www.cisa.gov/cyber-essentials">cisa.gov/cyber-essentials</a>.</p>
+  <p>This course is not produced, issued or endorsed by CISA. Progress and certificates are stored in this browser only; the certificate records completion of this course and is not verified by a server.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const SIGNER={name:"Philippe Chris Manlupig",title:"",img:"data:image/png;base64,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"}; /* hardcoded authorized signatory; file also at public/signature.png */
+const LOGO="data:image/png;base64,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";
+const COURSE="Cyber Essentials: Yourself, The Leader";
+const ELEMENTS=["Your Staff","Your Systems","Your Surroundings","Your Data","Your Crisis Response","Yourself"];
+const ELDESC=["Develop security awareness and vigilance","Protect critical assets and applications","Ensure only those who belong on your digital workplace have access","Make backups and avoid loss of information critical to operations","Limit damage and quicken restoration of normal operations","Drive cybersecurity strategy, investment and culture"];
+const LESSONS=[
+{t:"Approach cyber as a business risk",short:"Business risk",
+lead:"Cybersecurity decisions are risk decisions. Treat a cyber incident the way you would treat any other threat to operations, revenue or reputation.",
+why:[["What would be catastrophic?","Ask what kind of impact would stop your operations entirely."],["What data would hurt?","Identify information that, if breached, would damage employees, customers or business partners."],["How much risk will you accept?","Define your organization's risk appetite and risk tolerance."]],
+acts:["Assess the impact a compromise would have on operations, employees, customers and partners.","Define and communicate risk appetite and tolerance so people can make informed decisions.","Set standards, guidelines and practices that protect your critical services.","Raise awareness of cyber risk across the whole organization, not just IT."],
+ask:["What are our most critical services, and what would an outage cost us per day?","Which information would cause the most harm if it were exposed?","Who owns cyber risk decisions, and how are they escalated?"],
+chk:{q:"Your board asks why cybersecurity should be on the strategy agenda rather than left to IT. What is the best framing?",o:["It is a technical issue that IT should solve on its own","It is a business risk that affects operations, customers and reputation, so leaders set the risk tolerance","It only matters for large organizations that hold financial data","It is a compliance checkbox handled once a year"],a:1,f:"Toolkit 1's first action is to approach cyber as a business risk: leaders decide what impact is unacceptable and how much risk the organization will tolerate."},
+res:[["CISA Cyber Essentials","https://www.cisa.gov/cyber-essentials"],["NIST Cybersecurity Framework","https://www.nist.gov/cyberframework"]]},
+{t:"Know how much of your operations depend on IT",short:"IT dependence",
+lead:"The more your organization relies on technology, the higher its exposure. Map that dependence before an incident forces you to.",
+why:[["Critical assets","Identify and prioritize the systems and data your operations cannot run without."],["Operational impact","Understand what happens to the business if each one is lost or disrupted."],["Prepared beats improvised","Leaders who plan ahead handle incidents better than those deciding under pressure."]],
+acts:["Identify and prioritize critical assets and the operational impact of losing them.","Move beyond \"it won't happen to us\" by walking through what-if scenarios.","Build an incident response plan with clear roles and communication paths.","Test the plan with tabletop exercises and update it with what you learn."],
+ask:["If our main system went down today, what could we still do, and for how long?","Do we have an incident response plan, and when was it last exercised?","Who do we call first: IT provider, insurer, legal counsel, law enforcement?"],
+chk:{q:"Your team believes a ransomware attack \"won't happen to a company our size.\" What should you do?",o:["Accept the assessment and revisit next year","Buy cyber insurance and consider the matter closed","Run what-if scenarios, build an incident response plan and test it with a tabletop exercise","Ask IT to install more antivirus software"],a:2,f:"The toolkit urges leaders to move past the \"it won't happen to us\" mindset with what-if scenarios and an incident response plan, tested through tabletop exercises."},
+res:[["CISA Cyber Essentials Toolkits","https://cisa.gov/publication/cyber-essentials-toolkits"]]},
+{t:"Lead investment in basic cybersecurity",short:"Investment",
+lead:"Basic cybersecurity is an investment in people as much as technology. Let risk, not habit, decide where the money goes first.",
+why:[["Technology","Fund the essential protections: updates, backups, access control and secure configuration."],["People","Fund ongoing training and awareness so staff understand basic cyber risks."],["Priorities","Use risk assessments to decide where investment does the most good first."]],
+acts:["Invest in both technology and continuing training and awareness for personnel.","Use risk assessments to prioritize where resources go first.","Talk with staff, business partners, vendors and managed service providers about shared risk.","Treat your supply chain as part of your attack surface."],
+ask:["What did we spend on cybersecurity last year, and what risk did it reduce?","How often do staff receive security awareness training?","What security commitments do our vendors and service providers make to us?"],
+chk:{q:"You have a limited cybersecurity budget. What is the best way to decide where it goes first?",o:["Buy the newest tool that competitors are using","Spend it all on hardware upgrades","Use a risk assessment to prioritize, and include ongoing staff training alongside technology","Wait until an incident shows where the weak spots are"],a:2,f:"Investment should be guided by risk assessments and cover both technology and a trained workforce."},
+res:[["Cyber Readiness Institute","https://www.cyberreadinessinstitute.org/the-cyber-readiness-program"],["National Cybersecurity Alliance","https://staysafeonline.org"]]},
+{t:"Build trusted relationships for threat information",short:"Trusted networks",
+lead:"No organization sees every threat on its own. Join communities that share timely, relevant warnings.",
+why:[["Stay current","Keep up with the threats and attack trends affecting organizations like yours."],["Share and receive","Communities of interest pass along warnings faster than you can discover them alone."],["Know who to call","Relationships built before an incident make response faster."]],
+acts:["Maintain awareness of current cyber threats relevant to your sector.","Join a sector-specific Information Sharing and Analysis Center (ISAC) or similar community.","Build contacts with government agencies, law enforcement, industry associations and vendors.","Use free resources from CISA and partner organizations."],
+ask:["Where do we get threat alerts today, and who reads them?","Is there an ISAC or association for our sector that we should join?","Do we know our local law enforcement and CISA contacts before we need them?"],
+chk:{q:"What is an ISAC, and why would a leader join one?",o:["An insurance plan that pays out after a breach","An Information Sharing and Analysis Center that gives timely, sector-specific threat information","A software tool that blocks phishing emails","A federal regulation all businesses must follow"],a:1,f:"Information Sharing and Analysis Centers are sector-specific communities named in the toolkit as sources of timely threat information."},
+res:[["National Council of ISACs","https://www.nationalisacs.org"],["Global Cyber Alliance","https://www.globalcyberalliance.org"]]},
+{t:"Lead development of cybersecurity policies",short:"Policies",
+lead:"Good policy is written jointly by business leaders and technical staff, then understood by everyone it applies to.",
+why:[["Joint ownership","Business leaders bring priorities and risk tolerance; technical staff bring what is practical."],["Understood by all","A policy nobody knows about protects nothing."],["A roadmap","Prioritize new and updated policies by the risk they address."]],
+acts:["Develop policies together with technical staff or your service provider.","Make sure the entire organization understands the policies that apply to them.","Build a policy roadmap ranked by risk to the organization.","Use respected standards, such as NIST guidance, as a reference."],
+ask:["Which of our policies are out of date, and which risks have no policy at all?","How do new employees learn our security policies?","Which standard do we align to?"],
+chk:{q:"How should a new set of cybersecurity policies be built?",o:["IT writes them alone and posts them on the intranet","Leaders write them without technical input to keep them simple","Business leaders and technical staff develop them together, prioritize by risk and make sure everyone understands them","Copy a template from the internet word for word"],a:2,f:"The toolkit asks leaders to develop policies jointly with technical staff, prioritize a roadmap by risk, and make sure the whole organization understands them."},
+res:[["NIST Cybersecurity Framework","https://www.nist.gov/cyberframework"],["CISA Cyber Essentials","https://www.cisa.gov/cyber-essentials"]]}
+];
+const QUIZ=[
+["Being a cyber leader mainly requires:",["Deep technical expertise","The ability to change your organization's culture","A security certification","Personally managing the IT systems"],1],
+["Toolkit 1 asks leaders to approach cyber as:",["A purely technical problem","A one-off project","A business risk","A legal formality"],2],
+["Why define risk appetite and tolerance?",["So people across the organization can make informed decisions","To lower insurance premiums automatically","To satisfy one auditor","So IT can ignore low risks"],0],
+["As dependence on IT grows, an organization's cyber risk:",["Falls","Stays the same","Rises","Disappears with cloud services"],2],
+["What-if scenarios help leaders to:",["Avoid spending on security","Move beyond \"it won't happen to us\" and build an incident response plan","Replace backups","Skip training"],1],
+["A good way to test an incident response plan is:",["Wait for a real incident","A tabletop exercise","An annual memo","Buying new software"],1],
+["Investment in basic cybersecurity should include:",["Only firewalls","Only staff training","Technology plus ongoing training and awareness","Nothing until a breach occurs"],2],
+["What should guide where cyber investment goes first?",["Vendor advertising","Risk assessments","What competitors buy","The cheapest option"],1],
+["ISAC stands for:",["Internet Security Access Control","Information Sharing and Analysis Center","International Standards for Audit and Compliance","Incident Support and Alert Center"],1],
+["Who should develop cybersecurity policies?",["IT staff alone","Business leaders and technical staff together","Outside lawyers only","Each employee individually"],1],
+["A cybersecurity policy roadmap should be prioritized by:",["Alphabetical order","Ease of writing","Risk to the organization","Date of the last update"],2],
+["Which is one of the six Essential Elements of a Culture of Cyber Readiness?",["Your Surroundings","Your Competitors","Your Marketing","Your Shareholders"],0]
+];
+const PASS=0.8, NEED=Math.ceil(QUIZ.length*PASS-1e-9);
+const STEPS=[{k:"intro",lab:"Course introduction"},...LESSONS.map((l,i)=>({k:"l"+i,lab:(i+1)+". "+l.short})),{k:"quiz",lab:"Final assessment"},{k:"cert",lab:"Certificate"}];
+const KEY="ce1-training-v1";
+let S={done:{},cur:"intro",best:0,passed:false,name:"",org:"",date:"",cid:""};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const panel=$("panel");
+
+/* eligibility: every lesson check done and a passing assessment score on record (frontend-only; stored in this browser) */
+const lessonsDone=()=>LESSONS.every((_,i)=>S.done["l"+i]);
+const eligible=()=>!!(S.passed&&lessonsDone()&&S.best>=NEED);
+const unlocked=k=>{const i=STEPS.findIndex(s=>s.k===k);if(i<0)return false;if(i===0)return true;if(k==="cert")return eligible();if(k==="quiz")return lessonsDone()&&!!S.done.intro;return !!S.done[STEPS[i-1].k]};
+const pct=()=>{const total=LESSONS.length+2;const n=LESSONS.filter((_,i)=>S.done["l"+i]).length+(S.done.intro?1:0)+(eligible()?1:0);return Math.round(n/total*100)};
+const nextStep=()=>{for(const s of STEPS){if(s.k==="cert")return eligible()?"cert":"quiz";if(!S.done[s.k])return s.k}return "cert"};
+
+function progress(){const p=pct();$("tbar").style.width=p+"%";$("ttxt").textContent=p+"%";const b=$("pbar"),t=$("ptxt"),rb=$("rbar"),rt=$("rtxt");if(b)b.style.width=p+"%";if(t)t.textContent=p+"% complete";if(rb)rb.style.width=p+"%";if(rt)rt.textContent=p+"% complete"}
+function rail(){
+  const isDone=s=>s.k==="cert"?eligible()&&!!S.name:s.k==="quiz"?eligible():!!S.done[s.k];
+  $("rail").innerHTML=`<h4>Course progress</h4><div class="rprog"><div class="pbar"><i id="rbar"></i></div><span id="rtxt"></span></div>`+STEPS.map((s,i)=>{const d=isDone(s),u=unlocked(s.k);return `<button class="tab${d?" done":""}" data-k="${s.k}" ${S.cur===s.k?'aria-current="step"':""} ${u?"":"disabled"} ${u?"":'title="Complete the previous step to unlock"'}><span class="dot">${d?"✓":i===0?"i":i<=LESSONS.length?i:s.k==="quiz"?"?":"★"}</span><span class="lab">${s.lab}</span>${u?"":'<span class="lock" aria-label="Locked">🔒</span>'}</button>`}).join("");
+  progress()}
+function go(k){if(!unlocked(k))return;S.cur=k;save();render();try{history.replaceState(null,"","#"+k)}catch(e){}const t=document.querySelector(".tab[aria-current]");if(t)t.scrollIntoView({block:"nearest",inline:"center"});window.scrollTo({top:0})}
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b&&!b.disabled)go(b.dataset.k)});
+
+function navBtns(prev,next,nextOk,nextLabel){return `<div class="nav">${prev?`<button class="btn ghost" data-go="${prev}">← Back</button>`:"<span></span>"}${next?`<button class="btn" data-go="${next}" ${nextOk?"":"disabled"} id="nextBtn">${nextLabel||"Continue →"}</button>`:""}</div>`}
+
+function ring(){const nodes=ELEMENTS.slice(0,5).map((e,i)=>{const a=-Math.PI/2+i*2*Math.PI/5,x=200+150*Math.cos(a),y=200+150*Math.sin(a);const w=e.split(" ");return `<line x1="200" y1="200" x2="${x}" y2="${y}" stroke="#fff" stroke-opacity=".3"/><circle cx="${x}" cy="${y}" r="42" fill="#fff" stroke="#8bb8f2" stroke-width="3"/><text x="${x}" y="${y-3}" text-anchor="middle" font-size="12" fill="#121e3a">${w[0]}</text><text x="${x}" y="${y+13}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#121e3a">${w.slice(1).join(" ")}</text>`}).join("");
+return `<svg viewBox="0 0 400 400" role="img" aria-label="The six Essential Elements of a Culture of Cyber Readiness, with Yourself, the Leader at the centre"><circle cx="200" cy="200" r="168" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 7"/>${nodes}<circle cx="200" cy="200" r="74" fill="#3e78c3" stroke="#fff" stroke-width="3"/><text x="200" y="193" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Yourself</text><text x="200" y="217" text-anchor="middle" font-size="14" fill="#fff">The Leader</text></svg>`}
+
+function intro(){
+  const started=S.done.intro, any=started||Object.keys(S.done).length>1;
+  const target=started?nextStep():"l0";
+  const label=!started?"Start Learning →":(eligible()?"View my certificate →":"Continue learning →");
+  return `<section class="hero"><div><div class="kick" style="color:#b9cdee">Trinovation Learning · Online course</div><h1>${COURSE}</h1>
+<p>Drive cybersecurity strategy, investment and culture. This course turns CISA's Cyber Essentials Toolkit 1 into five short lessons, a knowledge check after each, and a final assessment. Score 80% or more to earn your certificate.</p>
+<div class="hprog"><div class="pbar" style="flex:1"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<button class="btn" style="background:#fff;border-color:#fff;color:#121e3a" data-start="${target}">${label}</button></div>${ring()}</section>
+<div class="sheet"><div class="pills"><span class="pill">⏱ About 30 minutes</span><span class="pill">5 lessons</span><span class="pill">${QUIZ.length}-question final assessment</span><span class="pill">Pass mark 80%</span><span class="pill">Certificate of completion</span></div>
+<h2>Course overview</h2><p class="lead">Being a cyber leader does not require technical expertise. It requires the ability to change your organization's culture. Your success depends on cyber readiness, and cyber readiness depends on you.</p>
+<p>CISA's Cyber Essentials describe six Essential Elements of a Culture of Cyber Readiness. This course covers the first, the one every other element rests on.</p>
+<div class="grid">${ELEMENTS.map((e,i)=>`<div class="card${i===5?" hot":""}"><b>${e}</b><p>${ELDESC[i]}</p></div>`).join("")}</div>
+<h3>Learning objectives</h3><p class="note" style="margin-top:-6px">By the end of this course you will be able to:</p><ul class="ticks">${LESSONS.map(l=>`<li>${l.t}</li>`).join("")}</ul>
+<h3>What you will gain</h3><div class="grid"><div class="card gain"><b>A leader's frame</b><p>Treat cyber as a business risk and set your organization's risk tolerance.</p></div><div class="card gain"><b>Practical questions</b><p>Take ready-made questions to discuss with your IT staff or service provider.</p></div><div class="card gain"><b>A certificate</b><p>Earn a Trinovation certificate of completion you can download as PDF or PNG.</p></div></div>
+<h3>Who carries it out</h3><p>Executives set direction, managers and planners turn executive decisions into action plans, and operations staff carry out those risk management plans.</p>
+<p class="note">Answer each lesson's knowledge check correctly to unlock the next lesson. Your progress is saved in this browser.</p></div>`}
+
+function lesson(i){const L=LESSONS[i],k="l"+i,done=!!S.done[k];return `<div class="sheet"><div class="kick">Lesson ${i+1} of ${LESSONS.length}</div><h2>${L.t}</h2><p class="lead">${L.lead}</p>
+<div class="grid">${L.why.map(w=>`<div class="card"><b>${w[0]}</b><p>${w[1]}</p></div>`).join("")}</div>
+<h3>Essential actions</h3><ul class="ticks">${L.acts.map(a=>`<li>${a}</li>`).join("")}</ul>
+<h3>Discuss with your IT staff or service provider</h3><ol class="qs">${L.ask.map(a=>`<li>${a}</li>`).join("")}</ol>
+<h3>Resources</h3><div class="res">${L.res.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${r[0]} ↗</a>`).join("")}</div>
+<div class="check" id="chk"><div class="tag">Knowledge check</div><h3>${L.chk.q}</h3><div class="opts">${L.chk.o.map((o,j)=>`<button class="opt${done&&j===L.chk.a?" right":""}" data-j="${j}" ${done?"disabled":""}>${o}</button>`).join("")}</div><div id="fb">${done?`<p class="fb ok"><b>Correct.</b> ${L.chk.f}</p>`:""}</div></div>
+${navBtns(i?"l"+(i-1):"intro",i<LESSONS.length-1?"l"+(i+1):"quiz",done,i<LESSONS.length-1?"Next lesson →":"Go to final assessment →")}</div>`}
+
+let qa=[],qorder=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(){qorder=shuffle(QUIZ.map((_,i)=>i));qa=[];
+  const st=eligible()?`<span class="status pass">Passed</span>`:S.best?`<span class="status">Not yet passed</span>`:`<span class="status">Not attempted</span>`;
+  return `<div class="sheet"><div class="kick">Final assessment</div><h2>Show what you've learned</h2><p class="lead">Answer all questions covering the five lessons. Questions appear in a new random order each attempt.</p>
+<div class="stats"><div class="stat"><b>${QUIZ.length}</b><span>Questions</span></div><div class="stat"><b>${NEED}/${QUIZ.length}</b><span>Needed to pass (80%+)</span></div><div class="stat"><b>${S.best?S.best+"/"+QUIZ.length:"–"}</b><span>Best score</span></div><div class="stat">${st}<br><span>Status</span></div></div>
+<form id="qf">${qorder.map((qi,n)=>{const q=QUIZ[qi];return `<div class="check" style="margin:14px 0"><div class="tag">Question ${n+1} of ${QUIZ.length}</div><h3>${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button type="button" class="opt" data-n="${n}" data-j="${j}">${o}</button>`).join("")}</div></div>`}).join("")}
+<p class="note" id="qleft">${QUIZ.length} questions left to answer.</p>
+<div class="nav"><button class="btn ghost" type="button" data-go="l${LESSONS.length-1}">← Back</button><button class="btn" id="submitQ" type="submit" disabled>Submit answers</button></div></form></div>`}
+function quizResult(score){const ok=score>=NEED;return `<div class="check" id="qres"><div class="tag">Result</div><div class="score"><b>${score}/${QUIZ.length}</b><span>${Math.round(score/QUIZ.length*100)}% · ${ok?"Passed":"Not yet passed"}</span></div><p>${ok?"Well done. You have completed the course. Your certificate is unlocked.":"You need "+NEED+" of "+QUIZ.length+" (80%) to pass. Review the highlighted answers above, revisit the lessons, and try again. Questions are reshuffled each attempt."}</p><div class="nav"><button class="btn ghost" type="button" id="retake">Retake assessment</button>${ok?`<button class="btn" type="button" data-go="cert">Get my certificate →</button>`:`<button class="btn ghost" type="button" data-go="l0">Review lessons</button>`}</div></div>`}
+
+function newCid(){const r=crypto.getRandomValues?Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>b.toString(36).padStart(2,"0")).join("").toUpperCase().slice(0,8):Math.random().toString(36).slice(2,10).toUpperCase();const d=new Date();return `TRN-CE1-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}-${r.slice(0,4)}-${r.slice(4,8)}`}
+function today(){return new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}
+function certSVG(){const name=esc(S.name||"Your Name"),org=esc(S.org),date=esc(S.date||today()),cid=esc(S.cid||"TRN-CE1-PENDING"),score=S.best;
+const ser="Georgia, 'Times New Roman', serif",sans="'Helvetica Neue', Helvetica, Arial, sans-serif";
+const signer=esc(SIGNER.name),signerTitle=esc(SIGNER.title),sigImg=`<image x="405" y="610" width="240" height="86" preserveAspectRatio="xMidYMax meet" href="${SIGNER.img}" xlink:href="${SIGNER.img}"/>`;
+const nl=(S.name||"").length,fs=nl>36?38:nl>26?46:58,oy=org?0:-26;
+return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 850" width="1100" height="850">
+<rect width="1100" height="850" fill="#ffffff"/>
+<rect x="28" y="28" width="1044" height="794" fill="none" stroke="#121e3a" stroke-width="3"/>
+<rect x="44" y="44" width="1012" height="762" fill="none" stroke="#2b69b6" stroke-width="1.5"/>
+<rect x="28" y="28" width="1044" height="16" fill="#121e3a"/><rect x="28" y="44" width="1044" height="6" fill="#2b69b6"/>
+<image x="500" y="78" width="100" height="100" href="${LOGO}" xlink:href="${LOGO}"/>
+<text x="550" y="212" text-anchor="middle" font-family="${sans}" font-size="22" font-weight="700" letter-spacing="6" fill="#121e3a">TRINOVATION</text>
+<text x="550" y="256" text-anchor="middle" font-family="${sans}" font-size="17" letter-spacing="4" fill="#2b69b6">CERTIFICATE OF COMPLETION</text>
+<text x="550" y="304" text-anchor="middle" font-family="${sans}" font-size="17" fill="#566079">This certifies that</text>
+<text x="550" y="382" text-anchor="middle" font-family="${ser}" font-size="${fs}" fill="#121e3a">${name}</text>
+<line x1="260" y1="404" x2="840" y2="404" stroke="#2b69b6" stroke-width="1.5"/>
+${org?`<text x="550" y="438" text-anchor="middle" font-family="${sans}" font-size="19" fill="#333c52">${org}</text>`:""}
+<text x="550" y="${490+oy}" text-anchor="middle" font-family="${sans}" font-size="18" fill="#566079">has successfully completed the online course</text>
+<text x="550" y="${540+oy}" text-anchor="middle" font-family="${ser}" font-size="36" fill="#121e3a">${COURSE}</text>
+<text x="550" y="${576+oy}" text-anchor="middle" font-family="${sans}" font-size="16" fill="#566079">Drive Cybersecurity Strategy, Investment and Culture</text>
+<text x="550" y="${608+oy}" text-anchor="middle" font-family="${sans}" font-size="16" font-weight="700" fill="#121e3a">Final assessment score: ${score}/${QUIZ.length} (${Math.round(score/QUIZ.length*100)}%)</text>
+<text x="200" y="690" text-anchor="middle" font-family="${ser}" font-size="22" fill="#121e3a">${date}</text><line x1="90" y1="700" x2="310" y2="700" stroke="#121e3a"/><text x="200" y="724" text-anchor="middle" font-family="${sans}" font-size="14" fill="#566079">Date of completion</text>
+${sigImg}<line x1="385" y1="700" x2="665" y2="700" stroke="#121e3a"/><text x="525" y="722" text-anchor="middle" font-family="${sans}" font-size="14" font-weight="700" fill="#121e3a">${signer||"Authorized Signature"}</text><text x="525" y="741" text-anchor="middle" font-family="${sans}" font-size="12.5" fill="#566079">${signerTitle?signerTitle+" · ":""}Trinovation Learning</text>
+<text x="885" y="690" text-anchor="middle" font-family="${sans}" font-size="17" font-weight="700" fill="#121e3a">${cid}</text><line x1="740" y1="700" x2="1030" y2="700" stroke="#121e3a"/><text x="885" y="724" text-anchor="middle" font-family="${sans}" font-size="14" fill="#566079">Certificate ID</text>
+<text x="550" y="780" text-anchor="middle" font-family="${sans}" font-size="11.5" fill="#7a849b">Content adapted from CISA Cyber Essentials Toolkit 1. Not issued or endorsed by the Cybersecurity and Infrastructure Security Agency (CISA).</text>
+</svg>`}
+function cert(){
+  if(!eligible())return `<div class="sheet"><h2>Certificate locked</h2><p class="lead">Pass the final assessment with at least 80% to unlock your certificate.</p>${navBtns("quiz",null)}</div>`;
+  return `<div class="sheet"><div class="kick">Certificate unlocked</div><h2>Your certificate</h2><p class="lead">Congratulations on completing the course. Enter your name as it should appear, then download or print your certificate.</p>
+<form id="cf" novalidate><div class="field"><label for="cn">Full name</label><input id="cn" maxlength="60" autocomplete="name" value="${esc(S.name)}" placeholder="e.g. Jordan Lee"></div>
+<div class="field"><label for="co">Organization (optional)</label><input id="co" maxlength="70" autocomplete="organization" value="${esc(S.org)}"></div></form>
+<div class="certbox" id="certbox">${certSVG()}</div>
+<div class="acts"><button class="btn" id="dlpdf" type="button">Download PDF</button><button class="btn ghost" id="dlpng" type="button">Download PNG</button><button class="btn ghost" id="prt" type="button">Print</button></div>
+<p class="note" id="dlmsg" role="status" style="margin-top:12px"></p>
+<p class="note">Stored in this browser only. The certificate ID is generated locally and is not verified by a server.</p>
+<div class="nav"><button class="btn ghost" data-go="quiz">← Back to assessment</button><button class="btn ghost" data-go="intro">Review the course</button></div></div>`}
+
+function render(){rail();const k=S.cur;if(k==="intro")panel.innerHTML=intro();else if(k[0]==="l")panel.innerHTML=lesson(+k.slice(1));else if(k==="quiz")panel.innerHTML=quiz();else panel.innerHTML=cert();progress()}
+
+panel.addEventListener("click",e=>{
+  const st=e.target.closest("[data-start]");if(st){S.done.intro=true;save();go(st.dataset.start);return}
+  const g=e.target.closest("[data-go]");if(g&&!g.disabled){go(g.dataset.go);return}
+  const o=e.target.closest(".opt");
+  if(o&&S.cur[0]==="l"&&!o.disabled){const i=+S.cur.slice(1),L=LESSONS[i],j=+o.dataset.j;
+    if(j===L.chk.a){panel.querySelectorAll("#chk .opt").forEach(b=>{b.disabled=true;b.classList.remove("wrong")});o.classList.add("right");$("fb").innerHTML=`<p class="fb ok"><b>Correct.</b> ${L.chk.f}</p>`;S.done["l"+i]=true;save();rail();$("nextBtn").disabled=false}
+    else{o.classList.add("wrong");o.disabled=true;$("fb").innerHTML=`<p class="fb no"><b>Not quite.</b> Re-read the essential actions above and try another answer.</p>`}
+    return}
+  if(o&&S.cur==="quiz"&&!o.disabled){const n=+o.dataset.n;o.parentNode.querySelectorAll(".opt").forEach(b=>b.classList.remove("picked"));o.classList.add("picked");qa[n]=+o.dataset.j;const left=QUIZ.length-qa.filter(v=>v!==undefined).length;$("qleft").textContent=left?left+" question"+(left>1?"s":"")+" left to answer.":"All questions answered.";$("submitQ").disabled=!!left;return}
+  if(e.target.id==="retake"){render();window.scrollTo({top:0});return}
+  if(e.target.id==="dlpng")dl("png");
+  if(e.target.id==="dlpdf")dl("pdf");
+  if(e.target.id==="prt"){if(!checkName())return;window.print()}
+});
+panel.addEventListener("submit",e=>{e.preventDefault();if(e.target.id!=="qf")return;if(qa.filter(v=>v!==undefined).length<QUIZ.length)return;let score=0;
+  panel.querySelectorAll("#qf .check").forEach((c,n)=>{const q=QUIZ[qorder[n]],pick=qa[n];c.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;b.classList.remove("picked");if(j===q[2])b.classList.add("right");else if(j===pick)b.classList.add("wrong")});if(pick===q[2])score++});
+  $("submitQ").disabled=true;S.best=Math.max(S.best||0,score);
+  if(score>=NEED&&!S.passed){S.passed=true;S.done.quiz=true;S.date=today();S.cid=newCid()}
+  save();rail();
+  $("qf").insertAdjacentHTML("beforeend",quizResult(score));$("qres").scrollIntoView({block:"center"})});
+panel.addEventListener("input",e=>{if(e.target.id==="cn")S.name=e.target.value.trim();else if(e.target.id==="co")S.org=e.target.value.trim();else return;save();$("certbox").innerHTML=certSVG();rail()});
+
+function toCanvas(){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=2200;c.height=1700;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);res(c)};img.onerror=rej;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(certSVG())})}
+function checkName(){const msg=$("dlmsg");if(!eligible()){msg.textContent="Pass the final assessment to unlock the certificate.";return false}if((S.name||"").length<2){msg.textContent="Enter your full name first so it appears on the certificate.";$("cn").focus();return false}return true}
+async function dl(kind){const msg=$("dlmsg");if(!checkName())return;
+  msg.textContent="Preparing your certificate…";
+  try{const c=await toCanvas();const base="Trinovation Certificate - "+S.name.replace(/[^\p{L}\p{N} _.-]/gu,"");let data;
+    if(kind==="png"){data=await new Promise(r=>c.toBlob(r,"image/png"))}
+    else{if(!window.jspdf){msg.textContent="The PDF tool did not load. Use Download PNG, or Print and choose \"Save as PDF\".";return}const pdf=new window.jspdf.jsPDF({orientation:"landscape",unit:"pt",format:"letter"});pdf.addImage(c.toDataURL("image/jpeg",0.95),"JPEG",0,0,792,612);data=pdf.output("blob")}
+    const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=base+"."+kind;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    msg.textContent="Your "+kind.toUpperCase()+" certificate has been downloaded."}
+  catch(err){msg.textContent="Couldn't create the file. Try the other format or Print."}}
+
+const h=(location.hash||"").slice(1);
+if(h&&STEPS.some(s=>s.k===h)&&unlocked(h))S.cur=h;
+if(!STEPS.some(s=>s.k===S.cur)||!unlocked(S.cur))S.cur="intro";
+render();
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(k!==S.cur&&STEPS.some(s=>s.k===k)&&unlocked(k)){S.cur=k;save();render()}});
+}
+</script>
+</body>
+</html>
